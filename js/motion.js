@@ -5,7 +5,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var root = document.documentElement, KEY = document.body.dataset.key + "-motion", off = false;
   try { off = localStorage.getItem(KEY) === "off"; } catch (err) { /* storage blocked */ }
-  var h = document.querySelector("h1[data-words]");
+  var h = document.querySelector("h1 [data-words]");
   if (h && !h.children.length) { /* spaces stay between the words, so screen readers read a normal sentence */
     var words = h.textContent.trim().split(/\s+/); h.textContent = "";
     words.forEach(function (w, i) { var s = document.createElement("span"); s.className = "word"; s.style.setProperty("--i", i); s.textContent = w; h.append(s, " "); });
